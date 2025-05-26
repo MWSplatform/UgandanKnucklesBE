@@ -1,0 +1,86 @@
+import { BuildOptions, DataTypes, Model, Sequelize } from 'sequelize';
+
+export interface UserAttributes {
+    id: number;
+    user_name: string;
+    password: string;
+    email: string;
+    twitter_id: string;
+    country_code: string;
+    avatar: string;
+    clicks: number;
+    created_at?: Date;
+    deleted_at?: Date;
+}
+
+export interface UserModel extends Model<UserAttributes>, UserAttributes {}
+export class User extends Model<UserModel, UserAttributes> {}
+
+export type UserStatic = typeof Model & {
+    new (values?: object, options?: BuildOptions): UserModel;
+};
+
+export function userFactory(sequelize: Sequelize): UserStatic {
+    return <UserStatic>sequelize.define(
+        'users',
+        {
+            id: {
+                type: DataTypes.INTEGER,
+                autoIncrement: true,
+                primaryKey: true,
+            },
+            user_name: {
+                type: DataTypes.STRING,
+                allowNull: false,
+            },
+            password: {
+                type: DataTypes.STRING,
+                allowNull: false,
+            },
+            email: {
+                type: DataTypes.STRING,
+                allowNull: false,
+            },
+            twitter_id: {
+                type: DataTypes.STRING,
+                allowNull: true,
+            },
+            country_code: {
+                type: DataTypes.STRING,
+                allowNull: false,
+            },
+            avatar: {
+                type: DataTypes.STRING,
+                allowNull: true,
+            },
+            clicks: {
+                type: DataTypes.INTEGER,
+                allowNull: false,
+                defaultValue: 0,
+            },
+            created_at: {
+                type: DataTypes.DATE,
+                allowNull: true,
+                defaultValue: new Date(),
+            },
+        },
+        {
+            indexes: [
+                {
+                    unique: true,
+                    fields: ['email'],
+                },
+                {
+                    unique: true,
+                    fields: ['twitter_id'],
+                },
+                {
+                    unique: false,
+                    fields: ['country_code'],
+                },
+            ],
+            timestamps: false,
+            tableName: 'users',
+        }
+    );
+} 

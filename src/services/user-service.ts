@@ -1,0 +1,38 @@
+import { ClickModel, CountryModel, UserModel } from "../models";
+
+export async function clickUser(user_id: number, click_count: number, country_code: string): Promise<any> {
+    const country = await CountryModel.findOne({
+        where: {
+            code: country_code,
+        },
+    });
+
+    if (!country) {
+        return { message: 'Country not found' };        
+    }
+    
+    const click = await ClickModel.create({
+        user_id: user_id,
+        clicks: click_count,
+        country_code: country_code,
+    });
+
+    if(click) {
+        await CountryModel.update({
+            total_clicks: country.total_clicks + click_count,
+        }, {
+            where: {
+                code: country_code,
+            },
+        });
+    }
+
+    return click;
+}
+
+export async function getUsers(): Promise<any> {
+    const users = await UserModel.findAll({
+        attributes: ['id', 'user_name', 'avatar', 'twitter_id'],
+    });
+    return users;
+}
