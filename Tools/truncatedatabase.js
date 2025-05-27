@@ -5,7 +5,7 @@ dotenv.config();
 
 const client = new Client({
     connectionString: process.env.DB_URI + `/${process.env.DB_NAME}`,
-    // ssl: true,
+    ssl: true,
 });
 
 client.connect()
@@ -16,3 +16,6 @@ client.connect()
         })
         .finally(() => client.end())
     );
+
+    // ugandanknuckles
+    // ugdb123@

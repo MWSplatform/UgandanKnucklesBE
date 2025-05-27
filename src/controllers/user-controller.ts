@@ -3,6 +3,18 @@ import HttpStatus from "http-status";
 import { RequestWithUser } from "../interfaces/request";
 import { UserService } from "../services";
 
+export async function testCloudflare(
+  request: RequestWithUser,
+  reply: FastifyReply
+): Promise<void> {
+  console.log(request);
+  
+  const { ip, country_code } = request.body;
+  console.log(ip, country_code);
+  
+  reply.code(HttpStatus.OK).send(0);
+}
+
 export async function clickUser(
   request: RequestWithUser,
   reply: FastifyReply

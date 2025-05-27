@@ -8,7 +8,7 @@ console.log('process.env.DB_URI ', process.env.DB_URI, process.env.DB_NAME);
 async function create() {
     let client = new Client({
         connectionString: process.env.DB_URI + '/postgres',
-        // ssl: true
+        ssl: true
     });
 
     await client.connect()
@@ -37,7 +37,7 @@ async function create() {
 
     client = new Client({
         connectionString: process.env.DB_URI + `/${process.env.DB_NAME}`,
-        // ssl: true,
+        ssl: true,
     });
 
     await client.connect();

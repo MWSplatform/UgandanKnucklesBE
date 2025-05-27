@@ -12,6 +12,17 @@ export default function routes(
     getBasedSchema("users-router", includeSecurity);
 
   fastify.post(
+      '/test-cloudflare',
+      {
+          schema: {
+              ...basedSchema(true),
+              summary: 'Test cloudflare router',
+          },
+      },
+      UserController.testCloudflare
+  );
+
+  fastify.post(
       '/click',
       {
           schema: {
