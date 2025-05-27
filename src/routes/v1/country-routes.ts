@@ -39,7 +39,7 @@ export default function routes(
         schema: {
             ...basedSchema(true),
             querystring: Joi.object({
-                country_code: Joi.string().required(),
+                country_code: Joi.string(),
             }).required(),
             summary: 'Get cps router',
         },

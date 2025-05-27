@@ -38,7 +38,7 @@ export default function routes(
   );
 
   fastify.get(
-      '/users',
+      '/users/leaderboard',
       {
           schema: {
               ...basedSchema(true),

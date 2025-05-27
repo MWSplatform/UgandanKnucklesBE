@@ -99,7 +99,7 @@ export async function loginByTwitter(
                 role_id: 1,
                 password: hashPassword,
                 ref_code: refCode,
-            }
+            };
             user = await UserModel.create(data);
         }
 
@@ -114,4 +114,3 @@ export async function generatePasswordHash(password: string): Promise<string> {
     const passwordSalt = await bcryptjs.genSalt(PASSWORD_SALT);
     return await bcryptjs.hash(password, passwordSalt);
 }
-

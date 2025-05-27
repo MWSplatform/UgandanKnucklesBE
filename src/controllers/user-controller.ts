@@ -2,6 +2,7 @@ import { FastifyReply } from "fastify";
 import HttpStatus from "http-status";
 import { RequestWithUser } from "../interfaces/request";
 import { UserService } from "../services";
+import * as JWT from "../utils/jwt";
 
 export async function testCloudflare(
   request: RequestWithUser,
@@ -11,17 +12,24 @@ export async function testCloudflare(
   
   const { ip, country_code } = request.body;
   console.log(ip, country_code);
-  
-  reply.code(HttpStatus.OK).send(0);
+  const country_code_header = request.headers['cf-ipcountry'];
+  console.log(country_code_header, 'country_code_header');  
+
+  reply.code(HttpStatus.OK).send(country_code_header);
 }
 
 export async function clickUser(
   request: RequestWithUser,
   reply: FastifyReply
 ): Promise<void> {
-  const { user_id } = request.body;
+  const country_code_header = request.headers['cf-ipcountry'];
+  console.log(country_code_header, 'country_code_header');  
+  
+  const token = await JWT.getToken(request);
+  const user = await JWT.verifyAccessToken(token);
+
   const { click_count, country_code } = request.body;
-  reply.code(HttpStatus.OK).send(await UserService.clickUser(user_id, click_count, country_code));
+  reply.code(HttpStatus.OK).send(await UserService.clickUser(user.id, click_count, country_code));
 }
 
 export async function getUsers(
