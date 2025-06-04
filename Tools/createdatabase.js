@@ -81,7 +81,7 @@ async function create() {
     `
     );
 
-    await createIndex(client, `CREATE UNIQUE INDEX users_email_idx ON users (email);`);
+    await createIndex(client, `CREATE INDEX users_email_idx ON users (email);`);
     await createIndex(client, `CREATE UNIQUE INDEX users_twitter_id_idx ON users (twitter_id);`);
     await createIndex(client, `CREATE INDEX users_country_code_idx ON users (country_code);`);
 

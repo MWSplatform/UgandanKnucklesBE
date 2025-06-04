@@ -39,7 +39,7 @@ export function userFactory(sequelize: Sequelize): UserStatic {
             },
             email: {
                 type: DataTypes.STRING,
-                allowNull: false,
+                allowNull: true,
             },
             twitter_id: {
                 type: DataTypes.STRING,
