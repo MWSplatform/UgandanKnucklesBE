@@ -62,7 +62,7 @@ export default function routes(
                     user_name: Joi.string().required(),
                     avatar: Joi.string().required(),
                     twitter_id: Joi.string().required(),
-                    ref: Joi.string().allow('').allow(null),
+                    country_code: Joi.string().allow('').allow(null),
                 }).required(),
             },
         },

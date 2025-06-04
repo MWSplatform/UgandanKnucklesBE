@@ -19,12 +19,12 @@ export const sequelize = new Sequelize(DB_URI + '/' + DB_NAME, {
     //           },
     //       }
     //     : {},
-    // dialectOptions: {
-    //     ssl: {
-    //       require: true,
-    //       rejectUnauthorized: false
-    //     }
-    //   }
+    dialectOptions: {
+        ssl: {
+          require: true,
+          rejectUnauthorized: false
+        }
+      }
 });
 
 export type StaticModel = typeof Model & {

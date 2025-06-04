@@ -1,12 +1,11 @@
 import bcryptjs from "bcryptjs";
 import httpStatus from "http-status";
-import referralCodeGenerator from "referral-code-generator";
 import ApiError from "../classes/api-error";
 import { PASSWORD_SALT } from "../config";
 import { RefreshTokenModel, UserModel } from "../models";
 import { UserAttributes } from "../models/user-model";
-import { CACHE_NAMESPACE, cleanCacheWithKey } from "../utils/cache";
 import * as JWT from "../utils/jwt";
+import { RedisCacheService } from "utils/cache";
 
 export async function login(email: string, password: string, user_agent: string) {
     let user;
@@ -36,10 +35,18 @@ export async function logout(refresh_token: string, user_id: number) {
 }
 
 export async function getMe(user_id: number) {
-    // const cacheKey = getCacheMe(user_id);
-    // let me = await RedisCacheService.getInstance()?.get(CACHE_NAMESPACE.Me, cacheKey);
-    // if (me) return me;
-    // return await fetchAndCacheMe(user_id, OneDay);
+    let user = await UserModel.findOne({
+        where: { id: user_id, deleted_at: null },
+        attributes: [
+            "id",
+            "user_name",
+            "avatar",
+            "email",
+            "twitter_id",
+        ],
+    });
+    if (!user) throw new ApiError(httpStatus.FORBIDDEN, "User not exists");
+    return user;
 }
 
 export async function createTokens(user: UserAttributes, user_agent: string): Promise<any> {
@@ -84,21 +91,19 @@ export async function loginByTwitter(
     twitter_id: string,
     avatar: string,
     user_agent: string,
-    ref: string
+    country_code: string
 ) {
     try {
         let user = await UserModel.findOne({ where: { twitter_id, deleted_at: null } });
         if (!user) {
             const hashPassword = await generatePasswordHash("password");
-            const refCode = referralCodeGenerator.alphaNumeric("uppercase", 3, 1);
             let data: any = {
                 email,
                 user_name,
                 twitter_id,
                 avatar,
-                role_id: 1,
+                country_code,
                 password: hashPassword,
-                ref_code: refCode,
             };
             user = await UserModel.create(data);
         }

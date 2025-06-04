@@ -2,7 +2,7 @@ import { Op } from "sequelize";
 import { ClickModel, CountryModel, UserModel } from "../models";
 import { UserAttributes } from "../models/user-model";
 
-export async function clickUser(user: UserAttributes, click_count: number, country_code: string): Promise<any> {
+export async function clickUser(user_id: number, click_count: number, country_code: string): Promise<any> {
     const country = await CountryModel.findOne({
         where: {
             code: country_code,
@@ -14,7 +14,7 @@ export async function clickUser(user: UserAttributes, click_count: number, count
     }
 
     const click = await ClickModel.create({
-        user_id: user?.id,
+        user_id: user_id,
         clicks: click_count,
         country_code: country_code,
     });
@@ -31,14 +31,14 @@ export async function clickUser(user: UserAttributes, click_count: number, count
             }
         );
 
-        if (user?.id) {
-            await UserModel.update(
+        if (user_id) {
+            await UserModel.increment(
                 {
-                    clicks: user.clicks + click_count,
+                    clicks: click_count,
                 },
                 {
                     where: {
-                        id: user?.id,
+                        id: user_id,
                     },
                 }
             );

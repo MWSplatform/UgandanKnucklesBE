@@ -12,14 +12,15 @@ export async function getLeaderboard(): Promise<any> {
 
 export async function createCountries(): Promise<any> {
     const countries = getCountries();
+    return countries;
 
-    for (const country of countries) {
-        await CountryModel.create({
-            code: country.alpha2,
-            name: country.name,
-            // flag: `flag-icon-${country.alpha2.toLowerCase()}`,
-        });
-    }
+    // for (const country of countries) {
+    //     await CountryModel.create({
+    //         code: country.alpha2,
+    //         name: country.name,
+    //         // flag: `flag-icon-${country.alpha2.toLowerCase()}`,
+    //     });
+    // }
 }
 
 export async function getCountryCps(country_code: string): Promise<any> {

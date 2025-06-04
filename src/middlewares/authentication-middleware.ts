@@ -15,17 +15,14 @@ export async function verifyAccessToken(request: RequestWithUser, reply: Fastify
     
 }
 
-
 export async function verifyAdminPermission(request: RequestWithUser, reply: FastifyReply): Promise<any> {
     try {
         await verify(request);
         if (!request?.user?.permissions || request?.user?.permissions[0] !== EUserPermission.Admin) reply.code(httpStatus.UNAUTHORIZED).send('UNAUTHORIZED');
-        
     } catch (error) {
         reply.code(httpStatus.UNAUTHORIZED).send('UNAUTHORIZED');
     }
 }
-
 
 async function verify(request: RequestWithUser): Promise<any> {
     const token = JWT.getToken(request);
@@ -33,7 +30,7 @@ async function verify(request: RequestWithUser): Promise<any> {
 
     const verifiedToken = await JWT.verifyAccessToken(token);
     if (!verifiedToken) throw new ApiError(httpStatus.UNAUTHORIZED, 'INVALID_TOKEN');
-    
+
     request.user = {
         id: verifiedToken.id,
         permissions: verifiedToken.permissions,
