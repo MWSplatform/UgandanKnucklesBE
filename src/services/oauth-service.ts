@@ -34,7 +34,7 @@ export const verifyTwitterToken = async (
     userId: string
 ): Promise<SocialAccount> => {
     const getInfoUser = await promisify(oauthConsumer.get.bind(oauthConsumer))(
-        `https://api.twitter.com/1.1/account/verify_credentials.json?userId=${userId}&include_email=true`,
+        `https://api.x.com/1.1/account/verify_credentials.json?include_email=true`,
         oauthToken,
         oauthTokenSecret
     );

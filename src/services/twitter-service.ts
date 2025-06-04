@@ -36,7 +36,12 @@ export async function getRequestToken() {
     });
 }
 
-export function getAccessToken(oauthToken, oauthTokenSecret, verifier) {
+export interface TwitterAccessToken {
+    accessToken: string;
+    accessSecret: string;
+}
+
+export function getAccessToken(oauthToken: string, oauthTokenSecret: string, verifier: string): Promise<TwitterAccessToken> {
     return new Promise((resolve, reject) => {
         oauthConsumer.getOAuthAccessToken(
             oauthToken,

@@ -4,7 +4,7 @@ import HttpStatus from "http-status";
 import queryString from 'query-string';
 import { LoginByOAuthPayload, ResponseRequestToken } from "../interfaces/authentication";
 import { RequestWithUser } from "../interfaces/request";
-import { AuthService, OauthService } from "../services";
+import { AuthService, OauthService, TwitterService } from "../services";
 import { oauthConsumer } from "../services/twitter-service";
 import * as JWT from "../utils/jwt";
 
@@ -45,13 +45,14 @@ export async function authorizationTwitter(request: RequestWithUser, reply: Fast
 
 export async function getInfoTwitter(request: RequestWithUser, reply: FastifyReply): Promise<any> {
     const { oauthToken, oauthVerifier } = request.body as LoginByOAuthPayload;
-    const twResponse = await axios.get(`https://api.x.com/oauth/access_token?oauth_token=${oauthToken}&oauth_verifier=${oauthVerifier}`);
-    const twitterCallbackVerifier = queryString.parse(twResponse?.data);
-
+    
+    // Use the OAuth consumer to get access token
+    const { accessToken, accessSecret } = await TwitterService.getAccessToken(oauthToken, oauthToken, oauthVerifier);
+    
     const account = await OauthService.verifyTwitterToken(
-        String(twitterCallbackVerifier?.oauth_token),
-        String(twitterCallbackVerifier?.oauth_token_secret),
-        String(twitterCallbackVerifier?.user_id)
+        accessToken,
+        accessSecret,
+        '' // We'll get the user_id from the verify_credentials call
     );
 
     const userAgent: string = request.headers['user-agent'];
