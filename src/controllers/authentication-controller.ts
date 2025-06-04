@@ -9,6 +9,7 @@ import { oauthConsumer } from "../services/twitter-service";
 import * as JWT from "../utils/jwt";
 
 export async function getMe(request: RequestWithUser, reply: FastifyReply): Promise<void> {
+    console.log('getMe');
     const token = await JWT.getToken(request);
     const user = await JWT.verifyAccessToken(token);
     reply.code(HttpStatus.OK).send(await AuthService.getMe(user.id));
@@ -31,6 +32,7 @@ export async function loginByTwitter(request: RequestWithUser, reply: FastifyRep
 }
 
 export async function authorizationTwitter(request: RequestWithUser, reply: FastifyReply): Promise<any> {
+    console.log('authorizationTwitter', process.env.TWITTER_CONSUMER_KEY, process.env.TWITTER_CONSUMER_SECRET);
     const responseOAuthRequestToken: ResponseRequestToken = await new Promise((resolve, reject) => {
         oauthConsumer.getOAuthRequestToken(function (error, oauthRequestToken, oauthRequestTokenSecret) {
             return error ? reject(new Error('Error getting OAuth request token')) : resolve({ oauthRequestToken, oauthRequestTokenSecret });
@@ -45,10 +47,12 @@ export async function authorizationTwitter(request: RequestWithUser, reply: Fast
 
 export async function getInfoTwitter(request: RequestWithUser, reply: FastifyReply): Promise<any> {
     const { oauthToken, oauthVerifier } = request.body as LoginByOAuthPayload;
+    console.log(oauthToken, oauthVerifier, 'oauthToken, oauthVerifier');
     
     // Use the OAuth consumer to get access token
     const { accessToken, accessSecret } = await TwitterService.getAccessToken(oauthToken, oauthToken, oauthVerifier);
-    
+    console.log(accessToken, accessSecret, 'accessToken, accessSecret');
+
     const account = await OauthService.verifyTwitterToken(
         accessToken,
         accessSecret,
