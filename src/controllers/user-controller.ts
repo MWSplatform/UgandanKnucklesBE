@@ -34,12 +34,19 @@ export async function clickUser(
   // const token = await JWT.getToken(request);
   // const user = await JWT.verifyAccessToken(token);
 
+  console.log("request.body---------------->", request.body);
   console.log(request.headers['user-agent'], 'request.body');
   
+  let user;
   const token = await JWT.getToken(request);
-  const user = await JWT.verifyAccessToken(token);
-  console.log(user, 'user');
+  console.log("token---------------->", token);
+  
+  if (token) {
+    user = await JWT.verifyAccessToken(token);
+  }
 
+  console.log("user---------------->", user);
+  
   const { click_count, country_code } = request.body;
   reply.code(HttpStatus.OK).send(await UserService.clickUser(user?.id, click_count, country_code));
 }

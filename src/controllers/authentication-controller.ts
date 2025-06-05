@@ -10,9 +10,15 @@ import * as JWT from "../utils/jwt";
 
 export async function getMe(request: RequestWithUser, reply: FastifyReply): Promise<void> {
     console.log('getMe');
+    let user;
     const token = await JWT.getToken(request);
-    const user = await JWT.verifyAccessToken(token);
-    reply.code(HttpStatus.OK).send(await AuthService.getMe(user.id));
+    console.log("token---------------->", token);
+    
+    if (token) {
+      user = await JWT.verifyAccessToken(token);
+    }
+
+    reply.code(HttpStatus.OK).send(await AuthService.getMe(user?.id));
 }
 
 export async function logout(request: RequestWithUser, reply: FastifyReply): Promise<void> {
