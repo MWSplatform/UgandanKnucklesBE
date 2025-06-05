@@ -28,6 +28,7 @@ export function clickFactory(sequelize: Sequelize): ClickStatic {
             user_id: {
                 type: DataTypes.INTEGER,
                 allowNull: true,
+                defaultValue: null,
             },
             country_code: {
                 type: DataTypes.STRING,

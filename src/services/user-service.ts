@@ -14,7 +14,7 @@ export async function clickUser(user_id: number, click_count: number, country_co
     }
 
     const click = await ClickModel.create({
-        user_id: user_id,
+        user_id: user_id || null,
         clicks: click_count,
         country_code: country_code,
     });
