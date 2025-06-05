@@ -59,10 +59,10 @@ export function userFactory(sequelize: Sequelize): UserStatic {
                 allowNull: false,
                 defaultValue: 0,
             },
-            created_at: {
+            deleted_at: {
                 type: DataTypes.DATE,
                 allowNull: true,
-                defaultValue: new Date(),
+                defaultValue: null,
             },
         },
         {
