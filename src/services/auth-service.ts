@@ -100,7 +100,7 @@ export async function loginByTwitter(
         if (!user) {
             const hashPassword = await generatePasswordHash("password");
             let data: any = {
-                email: email || null,
+                email: null,
                 user_name,
                 twitter_id,
                 avatar,
