@@ -43,6 +43,8 @@ export async function getMe(user_id: number) {
             "avatar",
             "email",
             "twitter_id",
+            "clicks",
+            "country_code",
         ],
     });
     if (!user) throw new ApiError(httpStatus.FORBIDDEN, "User not exists");
