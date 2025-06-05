@@ -84,12 +84,12 @@ export function infoTokenFactory(sequelize: Sequelize): InfoTokenStatic {
             }
         },
         {
-            indexes: [
-                {
-                    unique: true,
-                    fields: ['address'],
-                },
-            ],
+            // indexes: [
+            //     {
+            //         unique: true,
+            //         fields: ['address'],
+            //     },
+            // ],
             timestamps: false,
             tableName: 'info_tokens',
         }

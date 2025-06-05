@@ -46,16 +46,16 @@ export function clickFactory(sequelize: Sequelize): ClickStatic {
             },
         },
         {
-            indexes: [
-                {
-                    unique: false,
-                    fields: ['user_id'],
-                },
-                {
-                    unique: false,
-                    fields: ['country_code'],
-                },
-            ],
+            // indexes: [
+            //     {
+            //         unique: false,
+            //         fields: ['user_id'],
+            //     },
+            //     {
+            //         unique: false,
+            //         fields: ['country_code'],
+            //     },
+            // ],
             timestamps: false,
             tableName: 'clicks',
         }

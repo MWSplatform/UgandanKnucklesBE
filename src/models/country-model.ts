@@ -39,12 +39,12 @@ export function countryFactory(sequelize: Sequelize): CountryStatic {
             },
         },
         {
-            indexes: [
-                {
-                    unique: true,
-                    fields: ['code'],
-                },
-            ],
+            // indexes: [
+            //     {
+            //         unique: true,
+            //         fields: ['code'],
+            //     },
+            // ],
             timestamps: false,
             tableName: 'countries',
         }

@@ -4,7 +4,7 @@ export interface UserAttributes {
     id: number;
     user_name: string;
     password: string;
-    email: string;
+    email?: string;
     twitter_id: string;
     country_code: string;
     avatar: string;
@@ -40,6 +40,7 @@ export function userFactory(sequelize: Sequelize): UserStatic {
             email: {
                 type: DataTypes.STRING,
                 allowNull: true,
+                defaultValue: null,
             },
             twitter_id: {
                 type: DataTypes.STRING,
@@ -65,20 +66,20 @@ export function userFactory(sequelize: Sequelize): UserStatic {
             },
         },
         {
-            indexes: [
-                {
-                    unique: true,
-                    fields: ['email'],
-                },
-                {
-                    unique: true,
-                    fields: ['twitter_id'],
-                },
-                {
-                    unique: false,
-                    fields: ['country_code'],
-                },
-            ],
+            // indexes: [
+            //     {
+            //         unique: true,
+            //         fields: ['email'],
+            //     },
+            //     {
+            //         unique: true,
+            //         fields: ['twitter_id'],
+            //     },
+            //     {
+            //         unique: false,
+            //         fields: ['country_code'],
+            //     },
+            // ],
             timestamps: false,
             tableName: 'users',
         }
