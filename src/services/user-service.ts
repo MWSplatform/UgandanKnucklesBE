@@ -58,7 +58,7 @@ export async function clickUser(user_id: number, click_count: number, country_co
 
 export async function getUsers(): Promise<any> {
     return await UserModel.findAll({
-        attributes: ["id", "user_name", "avatar", "twitter_id"],
+        attributes: ["id", "user_name", "avatar", "twitter_id", "clicks", "country_code"],
         where: {
             twitter_id: {
                 [Op.not]: null,

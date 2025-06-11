@@ -37,7 +37,6 @@ export const RefreshTokenModel = refreshTokenFactory(sequelize);
 export const CountryModel = countryFactory(sequelize);
 export const ClickModel = clickFactory(sequelize);
 
-
 export async function initDatabase(): Promise<void> {
     try {
         await sequelize.authenticate();
