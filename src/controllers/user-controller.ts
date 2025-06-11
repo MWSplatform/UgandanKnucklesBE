@@ -22,8 +22,11 @@ export async function clickUser(
   request: RequestWithUser,
   reply: FastifyReply
 ): Promise<void> {
-  // const country_code_header = request.headers['cf-ipcountry'];
-  // console.log(country_code_header, 'country_code_header');  
+  const country_code_header = request.headers['cf-ipcountry'];
+  const userIp = request.headers['cf-connecting-ip'];
+
+  console.log(country_code_header, 'country_code_header');  
+  console.log(userIp, 'userIp');  
   
   // const token = await JWT.getToken(request);
   // const user = await JWT.verifyAccessToken(token);
