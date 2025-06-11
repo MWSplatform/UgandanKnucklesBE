@@ -48,5 +48,16 @@ export default function routes(
       UserController.getUsers
   );
 
+  fastify.get(
+    '/cdn-cgi/trace',
+        {
+            schema: {
+                ...basedSchema(true),
+                summary: 'Get cdn-cgi/trace router',
+            },
+        },
+        UserController.getCDNCGI
+    );
+
   done();
 }

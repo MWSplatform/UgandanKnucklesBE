@@ -60,3 +60,19 @@ export async function getUsers(
 ): Promise<void> {
   reply.code(HttpStatus.OK).send(await UserService.getUsers());
 }
+
+export async function getCDNCGI(
+  request: RequestWithUser,
+  reply: FastifyReply
+): Promise<void> {
+  reply.code(HttpStatus.OK).send({
+    ip: request.headers['cf-connecting-ip'],
+    country_code: request.headers['cf-ipcountry'],
+    user_agent: request.headers['user-agent'],
+    referer: request.headers['referer'],
+    host: request.headers['host'],
+    accept: request.headers['accept'],
+    accept_encoding: request.headers['accept-encoding'],
+    accept_language: request.headers['accept-language'],
+  });
+}
