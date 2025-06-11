@@ -4,7 +4,7 @@ import { UserAttributes } from "../models/user-model";
 
 export async function clickUser(user_id: number, click_count: number, country_code: string): Promise<any> {
     try {
-        console.log("clickUser", user_id, click_count, country_code);
+        console.log(" user_id, click_count, country_code", user_id, click_count, country_code);
         const country = await CountryModel.findOne({
             where: {
                 code: country_code,
@@ -21,7 +21,8 @@ export async function clickUser(user_id: number, click_count: number, country_co
             country_code: country_code,
         });
     
-        console.log("click------------------------->", click);
+        console.log(click, 'click-------->');
+        
         if (click) {
             await CountryModel.update(
                 {

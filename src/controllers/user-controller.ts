@@ -11,9 +11,7 @@ export async function testCloudflare(
   console.log(request);
   
   const { ip, country_code } = request.body;
-  console.log(ip, country_code);
   const country_code_header = request.headers['cf-ipcountry'];
-  console.log(country_code_header, 'country_code_header');  
 
   reply.code(HttpStatus.OK).send(country_code_header);
 }
@@ -22,34 +20,13 @@ export async function clickUser(
   request: RequestWithUser,
   reply: FastifyReply
 ): Promise<void> {
-  const country_code_header = request.headers['cf-ipcountry'];
-  const userIp = request.headers['cf-connecting-ip'];
-
-  console.log(country_code_header, 'country_code_header');  
-  console.log(userIp, 'userIp');  
-  
-  // const token = await JWT.getToken(request);
-  // const user = await JWT.verifyAccessToken(token);
-
-  // const { click_count, country_code } = request.body;
-  // reply.code(HttpStatus.OK).send(await UserService.clickUser(user.id, click_count, country_code));
-
-  // const token = await JWT.getToken(request);
-  // const user = await JWT.verifyAccessToken(token);
-
-  console.log("request.body---------------->", request.body);
-  console.log(request.headers['user-agent'], 'request.body');
-  
   let user;
   const token = await JWT.getToken(request);
-  console.log("token---------------->", token);
-  
+  console.log(token, 'token-------->');
   if (token) {
     user = await JWT.verifyAccessToken(token);
   }
 
-  console.log("user---------------->", user);
-  
   const { click_count, country_code } = request.body;
   reply.code(HttpStatus.OK).send(await UserService.clickUser(user?.id, click_count, country_code));
 }
