@@ -3,6 +3,7 @@ import { BuildOptions, DataTypes, Model, Sequelize } from 'sequelize';
 export interface UserAttributes {
     id: number;
     user_name: string;
+    name: string;
     password: string;
     email?: string;
     twitter_id: string;
@@ -32,6 +33,10 @@ export function userFactory(sequelize: Sequelize): UserStatic {
             user_name: {
                 type: DataTypes.STRING,
                 allowNull: false,
+            },
+            name: {
+                type: DataTypes.STRING,
+                allowNull: true,
             },
             password: {
                 type: DataTypes.STRING,

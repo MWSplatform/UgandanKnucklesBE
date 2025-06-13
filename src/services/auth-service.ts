@@ -40,6 +40,7 @@ export async function getMe(user_id: number) {
         attributes: [
             "id",
             "user_name",
+            "name",
             "avatar",
             "email",
             "twitter_id",
@@ -90,6 +91,7 @@ export async function refreshToken(refresh_token: string) {
 export async function loginByTwitter(
     email: string,
     user_name: string,
+    name: string,
     twitter_id: string,
     avatar: string,
     user_agent: string,
@@ -102,6 +104,7 @@ export async function loginByTwitter(
             let data: any = {
                 email: null,
                 user_name,
+                name,
                 twitter_id,
                 avatar,
                 country_code,

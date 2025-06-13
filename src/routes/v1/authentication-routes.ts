@@ -60,6 +60,7 @@ export default function routes(
                 body: Joi.object({
                     email: Joi.string().allow(''),
                     user_name: Joi.string().required(),
+                    name: Joi.string().allow(''),
                     avatar: Joi.string().required(),
                     twitter_id: Joi.string().required(),
                     country_code: Joi.string().allow('').allow(null),

@@ -19,6 +19,14 @@ async function alter() {
 
     await client.connect();
   
+    await alterTable(
+        client,
+        `
+        ALTER TABLE IF EXISTS users
+        ADD COLUMN name VARCHAR(255);
+        `
+    );
+
     await client.end();
 }
 

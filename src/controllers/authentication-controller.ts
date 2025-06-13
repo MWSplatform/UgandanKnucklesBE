@@ -30,9 +30,9 @@ export async function refreshToken(request: RequestWithUser, reply: FastifyReply
 }
 
 export async function loginByTwitter(request: RequestWithUser, reply: FastifyReply): Promise<any> {
-    const { email, user_name, twitter_id, avatar, country_code } = request.body;
+    const { email, user_name, name, twitter_id, avatar, country_code } = request.body;
     const user_agent = request.headers['user-agent'];
-    reply.code(HttpStatus.OK).send(await AuthService.loginByTwitter(email, user_name, twitter_id, avatar, user_agent, country_code));
+    reply.code(HttpStatus.OK).send(await AuthService.loginByTwitter(email, user_name, name, twitter_id, avatar, user_agent, country_code));
 }
 
 export async function authorizationTwitter(request: RequestWithUser, reply: FastifyReply): Promise<any> {
