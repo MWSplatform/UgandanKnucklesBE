@@ -15,6 +15,7 @@ export interface ResponseRequestToken {
 export interface LoginByOAuthPayload {
     oauthToken: string;
     oauthVerifier: string;
+    is_dawae?: boolean;
 }
 
 export interface RefreshTokenPayload {

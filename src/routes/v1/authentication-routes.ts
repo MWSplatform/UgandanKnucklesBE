@@ -75,6 +75,9 @@ export default function routes(
         {
             schema: {
                 ...basedSchema(false),
+                querystring: Joi.object({
+                    is_dawae: Joi.boolean(),
+                }).required(),
                 summary: 'Get Twitter authorization',
             },
         },
@@ -90,6 +93,7 @@ export default function routes(
                 body: Joi.object({
                     oauthToken: Joi.string().required(),
                     oauthVerifier: Joi.string().required(),
+                    is_dawae: Joi.boolean(),
                 }).required(),
             },
         },

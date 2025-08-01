@@ -5,7 +5,7 @@ import queryString from 'query-string';
 import { LoginByOAuthPayload, ResponseRequestToken } from "../interfaces/authentication";
 import { RequestWithUser } from "../interfaces/request";
 import { AuthService, OauthService, TwitterService } from "../services";
-import { oauthConsumer } from "../services/twitter-service";
+import { oauthConsumer, oauthConsumerDawae } from "../services/twitter-service";
 import * as JWT from "../utils/jwt";
 
 export async function getMe(request: RequestWithUser, reply: FastifyReply): Promise<void> {
@@ -36,11 +36,18 @@ export async function loginByTwitter(request: RequestWithUser, reply: FastifyRep
 }
 
 export async function authorizationTwitter(request: RequestWithUser, reply: FastifyReply): Promise<any> {
-    console.log('authorizationTwitter', process.env.TWITTER_CONSUMER_KEY, process.env.TWITTER_CONSUMER_SECRET);
+    const { is_dawae } = request.query;
+    console.log('authorizationTwitter', is_dawae);
     const responseOAuthRequestToken: ResponseRequestToken = await new Promise((resolve, reject) => {
-        oauthConsumer.getOAuthRequestToken(function (error, oauthRequestToken, oauthRequestTokenSecret) {
-            return error ? reject(new Error('Error getting OAuth request token')) : resolve({ oauthRequestToken, oauthRequestTokenSecret });
-        });
+        if (is_dawae) {
+            oauthConsumerDawae.getOAuthRequestToken(function (error, oauthRequestToken, oauthRequestTokenSecret) {
+                return error ? reject(new Error('Error getting OAuth request token')) : resolve({ oauthRequestToken, oauthRequestTokenSecret });
+            });
+        } else {
+            oauthConsumer.getOAuthRequestToken(function (error, oauthRequestToken, oauthRequestTokenSecret) {
+                return error ? reject(new Error('Error getting OAuth request token')) : resolve({ oauthRequestToken, oauthRequestTokenSecret });
+            });
+        }
     });
 
     const { oauthRequestToken } = responseOAuthRequestToken;
@@ -50,17 +57,19 @@ export async function authorizationTwitter(request: RequestWithUser, reply: Fast
 }
 
 export async function getInfoTwitter(request: RequestWithUser, reply: FastifyReply): Promise<any> {
-    const { oauthToken, oauthVerifier } = request.body as LoginByOAuthPayload;
+    // const { is_dawae } = request.body;
+    const { oauthToken, oauthVerifier, is_dawae } = request.body as LoginByOAuthPayload;
     console.log(oauthToken, oauthVerifier, 'oauthToken, oauthVerifier');
     
     // Use the OAuth consumer to get access token
-    const { accessToken, accessSecret } = await TwitterService.getAccessToken(oauthToken, oauthToken, oauthVerifier);
+    const { accessToken, accessSecret } = await TwitterService.getAccessToken(oauthToken, oauthToken, oauthVerifier, is_dawae);
     console.log(accessToken, accessSecret, 'accessToken, accessSecret');
 
     const account = await OauthService.verifyTwitterToken(
         accessToken,
         accessSecret,
-        '' // We'll get the user_id from the verify_credentials call
+        '', // We'll get the user_id from the verify_credentials call
+        is_dawae
     );
 
     const userAgent: string = request.headers['user-agent'];

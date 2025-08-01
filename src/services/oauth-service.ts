@@ -1,7 +1,7 @@
 import Axios from "axios";
 import { promisify } from "util";
 import { SocialAccount } from "../interfaces/social";
-import { oauthConsumer } from "../services/twitter-service";
+import { oauthConsumer, oauthConsumerDawae } from "../services/twitter-service";
 
 export interface OAuthServiceType {
     service?: string;
@@ -31,9 +31,10 @@ export const verifyGoogleToken = async (accessToken: string): Promise<SocialAcco
 export const verifyTwitterToken = async (
     oauthToken: string,
     oauthTokenSecret: string,
-    userId: string
+    userId: string,
+    is_dawae: boolean
 ): Promise<SocialAccount> => {
-    const getInfoUser = await promisify(oauthConsumer.get.bind(oauthConsumer))(
+    const getInfoUser = await promisify(is_dawae ? oauthConsumerDawae.get.bind(oauthConsumerDawae) : oauthConsumer.get.bind(oauthConsumer))(
         `https://api.x.com/1.1/account/verify_credentials.json?include_email=true`,
         oauthToken,
         oauthTokenSecret

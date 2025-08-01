@@ -13,6 +13,16 @@ export const oauthConsumer = new oauth.OAuth(
     "HMAC-SHA1"
 );
 
+export const oauthConsumerDawae = new oauth.OAuth(
+    "https://api.x.com/oauth/request_token",
+    "https://api.x.com/oauth/access_token",
+    process.env.TWITTER_CONSUMER_KEY_DAWAE,
+    process.env.TWITTER_CONSUMER_SECRET_DAWAE,
+    "1.0A",
+    null,
+    "HMAC-SHA1"
+);
+
 // export async function requestToken(community_id: number) {
 //     const { oauthToken, oauthTokenSecret }: any = await getRequestToken();
 
@@ -41,9 +51,10 @@ export interface TwitterAccessToken {
     accessSecret: string;
 }
 
-export function getAccessToken(oauthToken: string, oauthTokenSecret: string, verifier: string): Promise<TwitterAccessToken> {
+export function getAccessToken(oauthToken: string, oauthTokenSecret: string, verifier: string, is_dawae: boolean): Promise<TwitterAccessToken> {
     return new Promise((resolve, reject) => {
-        oauthConsumer.getOAuthAccessToken(
+        if (is_dawae) {
+            oauthConsumerDawae.getOAuthAccessToken(
             oauthToken,
             oauthTokenSecret,
             verifier,
@@ -53,7 +64,20 @@ export function getAccessToken(oauthToken: string, oauthTokenSecret: string, ver
                 } else {
                     resolve({ accessToken, accessSecret });
                 }
-            }
-        );
+            });
+        } else {
+            oauthConsumer.getOAuthAccessToken(
+                oauthToken,
+                oauthTokenSecret,
+                verifier,
+                (error, accessToken, accessSecret) => {
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve({ accessToken, accessSecret });
+                    }
+                }
+            );
+        }
     });
 }
